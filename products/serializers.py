@@ -3,9 +3,11 @@ from interactions.serializers import CommentSerializer
 from products.choices import *
 
 class ProductImageSerializer(serializers.Serializer):
+    id = serializers.IntegerField(read_only=True)
     image = serializers.ImageField()
 
 class ProductColorSerializer(serializers.Serializer):
+    id = serializers.IntegerField(read_only=True)
     color = serializers.CharField()
     hex_code = serializers.CharField()
 
@@ -15,9 +17,13 @@ class BrandSerializer(serializers.Serializer):
 class CategorySerializer(serializers.Serializer):
     title = serializers.CharField()
 
+class OwnerSerializer(serializers.Serializer):
+    customer = serializers.CharField()
+
+
 class ProductListSerializer(serializers.Serializer):
     id = serializers.IntegerField(read_only=True)
-    title = serializers.CharField()
+    meta_title = serializers.CharField()
     slug = serializers.SlugField()
     price = serializers.DecimalField(max_digits=10, decimal_places=2)
     brand = BrandSerializer()
@@ -31,12 +37,12 @@ class ProductDetailSerializer(serializers.Serializer):
     id = serializers.IntegerField(read_only=True)
     slug = serializers.SlugField(read_only=True)
     click_count = serializers.IntegerField()
-    images = ProductImageSerializer()
-    colors = ProductColorSerializer()
+    images = ProductImageSerializer(many=True)
+    colors = ProductColorSerializer(many=True)
 
     brand = BrandSerializer()
     category = CategorySerializer()
-    commente = CommentSerializer(many=True)
+    owner = OwnerSerializer()
 
     price = serializers.DecimalField(max_digits=10, decimal_places=2)
     is_discount = serializers.BooleanField()
@@ -61,7 +67,7 @@ class ProductDetailSerializer(serializers.Serializer):
 
 
 class LuxuryProductSerializer(serializers.Serializer):
-    title = serializers.CharField()
+    meta_title = serializers.CharField()
     price = serializers.DecimalField(max_digits=10, decimal_places=2)
     gender = serializers.ChoiceField(choices=Gender.choices)
     strapmaterial = serializers.ChoiceField(choices=StrapMaterial.choices)

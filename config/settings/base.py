@@ -37,11 +37,16 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-
-
-
+    #apps name
+    'accounts',
+    'interactions',
+    'products',
     # REST FRAMEWORK
-    "rest_framework"
+    "rest_framework",
+    'drf_spectacular',
+    'rest_framework_simplejwt',
+    'rest_framework_simplejwt.token_blacklist'
+    
 ]
 
 MIDDLEWARE = [
@@ -113,4 +118,30 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
+REST_FRAMEWORK = {
+    # Use Django's standard `django.contrib.auth` permissions,
+    # or allow read-only access for unauthenticated users.
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+    'DEFAULT_AUTHENTICATION_CLASSES': (
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+    ),
+    # 'DEFAULT_THROTTLE_CLASSES':(
+    #     'rest_framework.throttling.UserRatethrottle',
+    #     'rest_framework.throttling.AnonRateThrottle'
+    # ),
+    # 'DEFAULT_THROTTLE_RATES': {
+    #     'user': '2/hour',
+    #     'anon': '2/hour'
+    # }
+}
+
+SPECTACULAR_SETTINGS = {
+    'TITLE': 'WATCH STORE API',
+    'DESCRIPTION': 'Your project description',
+    'VERSION': '1.0.0',
+    'SERVE_INCLUDE_SCHEMA': False,
+    # OTHER SETTINGS
+}
+
 STATIC_URL = 'static/'
+
